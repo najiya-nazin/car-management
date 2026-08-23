@@ -1,0 +1,40 @@
+<div class="users-container">
+
+  <div class="header">
+    <h2>👥Users Management </h2>
+    <button class="add-btn" (click)="addUser()">+ Add User</button>
+  </div>
+
+  <div class="table-card">
+
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Role</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let user of users$ | async" class="fade-in">
+          <td class="name">{{ user.name }}</td>
+          <td>{{ user.email }}</td>
+          <td>
+            <span class="role" [ngClass]="user.role.toLowerCase()">
+              {{ user.role }}
+            </span>
+          </td>
+          <td class="actions">
+            <button class="edit-btn" (click)="editUser(user.id)">Edit</button>
+            <button class="delete-btn" (click)="deleteUser(user.id)">Delete</button>
+
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+  </div>
+
+</div>

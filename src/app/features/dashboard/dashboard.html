@@ -1,0 +1,138 @@
+<div class="dashboard-container">
+
+  <!-- ===== HEADER ===== -->
+  <header class="dashboard-header">
+
+    <div class="header-left">
+      <h1><i class="fas fa-car"></i>DriveInsight</h1>
+    </div>
+
+    <div class="header-right">
+      <a routerLink="/dashboard" routerLinkActive="active">
+        <i class="fas fa-home"></i> Dashboard
+      </a>
+
+      <a routerLink="/analytics" routerLinkActive="active">
+        <i class="fas fa-chart-line"></i> Analytics
+      </a>
+
+      <a routerLink="/users" routerLinkActive="active">
+        <i class="fas fa-users"></i> Users
+      </a>
+
+
+      <button class="logout-btn" (click)="logout()">
+        <i class="fas fa-sign-out-alt"></i> Logout
+      </button>
+    </div>
+
+  </header>
+
+  <!-- ===== FILTERS ===== -->
+  <div class="filters">
+
+    <input type="text" placeholder="Manufacturer"
+      [(ngModel)]="filters.manufacturer"
+      (input)="applyFilters()" />
+
+    <input type="text" placeholder="Car Type"
+      [(ngModel)]="filters.type"
+      (input)="applyFilters()" />
+
+    <input type="text" placeholder="Energy"
+      [(ngModel)]="filters.energy"
+      (input)="applyFilters()" />
+
+    <input type="text" placeholder="Location"
+      [(ngModel)]="filters.location"
+      (input)="applyFilters()" />
+
+    <input type="number" placeholder="Year From"
+      [(ngModel)]="filters.yearFrom"
+      (input)="applyFilters()" />
+
+    <input type="number" placeholder="Year To"
+      [(ngModel)]="filters.yearTo"
+      (input)="applyFilters()" />
+
+    <input type="number" placeholder="Price From"
+      [(ngModel)]="filters.priceFrom"
+      (input)="applyFilters()" />
+
+    <input type="number" placeholder="Price To"
+      [(ngModel)]="filters.priceTo"
+      (input)="applyFilters()" />
+
+    <input type="text"
+      placeholder="Search (Car Name / ID / Agent Name)"
+      [(ngModel)]="filters.search"
+      (input)="applyFilters()" />
+
+    <button (click)="resetFilters()">
+      <i class="fas fa-undo"></i> Reset
+    </button>
+
+  </div>
+
+  <!-- ===== CAR LIST ===== -->
+  <h2><i class="fas fa-list"></i> Car List</h2>
+
+  <div *ngIf="cars$ | async as cars">
+
+    <div *ngIf="cars.length > 0; else noCars">
+
+      <div *ngFor="let car of cars" class="cars-card">
+
+        <!-- TITLE + BADGES -->
+        <div class="car-title">
+          <strong>{{ car['Car Name'] }}</strong>
+
+          <div class="badges">
+            <span class="badge price">₹{{ car['Price'] | number }}</span>
+            <span class="badge year">{{ car['Manufactured Year'] }}</span>
+          </div>
+        </div>
+
+        <!-- DETAILS -->
+        <div class="car-details">
+
+          <span class="tag id">
+            <i class="fas fa-hashtag"></i> {{ car.ID }}
+          </span>
+
+          <span class="tag agent">
+            <i class="fas fa-user"></i> {{ car['Sales Agent Name'] }}
+          </span>
+
+          <span class="tag manufacturer">
+            <i class="fas fa-industry"></i> {{ car['Manufacturer Name'] }}
+          </span>
+
+          <span class="tag type">
+            <i class="fas fa-car-side"></i> {{ car['Car Type'] }}
+          </span>
+
+          <span class="tag energy">
+            <i class="fas fa-bolt"></i> {{ car['Energy'] }}
+          </span>
+
+          <span class="tag location">
+            <i class="fas fa-map-marker-alt"></i> {{ car['Location'] }}
+          </span>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <ng-template #noCars>
+    <p class="no-data">
+      <i class="fas fa-car-crash"></i> No cars found
+    </p>
+  </ng-template>
+
+</div>
+

@@ -1,0 +1,176 @@
+/* ===== Page ===== */
+:host {
+  display: block;
+  min-height: 100vh;
+  padding: 24px;
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+  color: #e2e8f0;
+  font-family: 'Inter', sans-serif;
+}
+
+.users-container {
+  max-width: 1100px;
+  margin: auto;
+}
+
+/* ===== Header ===== */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+h2 {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.header-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.analytics-btn {
+  background: #6366f1;
+  color: white;
+  padding: 8px 15px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+}
+
+.analytics-btn:hover {
+  background: #4f46e5;
+}
+
+/* ===== Add Button ===== */
+.add-btn {
+  background: linear-gradient(135deg, #10b981, #22c55e);
+  border: none;
+  padding: 10px 16px;
+  border-radius: 10px;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.add-btn:hover {
+  transform: scale(1.05);
+}
+
+/* ===== Table Card ===== */
+.table-card {
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(14px);
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+  overflow-x: auto;
+}
+
+/* ===== Table ===== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+thead {
+  background: rgba(255,255,255,0.08);
+}
+
+th {
+  text-align: left;
+  padding: 14px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #cbd5f5;
+}
+
+td {
+  padding: 14px;
+  font-size: 14px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+/* Hover */
+tr:hover {
+  background: rgba(255,255,255,0.05);
+}
+
+/* Name bold */
+.name {
+  font-weight: 600;
+  color: #f8fafc;
+}
+
+/* ===== Role Badges ===== */
+.role {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* Role Colors */
+.role.admin {
+  background: rgba(239, 68, 68, 0.2);
+  color: #f87171;
+}
+
+.role.user {
+  background: rgba(59, 130, 246, 0.2);
+  color: #60a5fa;
+}
+
+/* ===== Buttons ===== */
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+button {
+  border: none;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+/* Edit */
+.edit-btn {
+  background: linear-gradient(135deg, #3b82f6, #6366f1);
+  color: white;
+}
+
+.edit-btn:hover {
+  transform: scale(1.05);
+}
+
+/* Delete */
+.delete-btn {
+  background: linear-gradient(135deg, #ef4444, #f97316);
+  color: white;
+}
+
+.delete-btn:hover {
+  transform: scale(1.05);
+}
+
+/* ===== Animation ===== */
+.fade-in {
+  animation: fadeIn 0.4s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

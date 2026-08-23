@@ -1,0 +1,106 @@
+/* Container */
+.form-container {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+  padding: 20px;
+}
+
+/* Glass Card */
+.form-card {
+  width: 380px;
+  padding: 28px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+  color: white;
+}
+
+/* Title */
+.form-card h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  font-weight: 600;
+}
+
+/* Form spacing */
+.form-group {
+  margin-bottom: 16px;
+}
+
+/* Input + Select */
+.input {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.2);
+  background: rgba(255,255,255,0.1);
+  color: white;
+  outline: none;
+  transition: 0.3s;
+}
+
+.input::placeholder {
+  color: #cbd5f5;
+}
+
+.input:focus {
+  border-color: #6366f1;
+  box-shadow: 0 0 0 3px rgba(99,102,241,0.3);
+}
+
+/* Dropdown text color fix */
+select.input {
+  color: white;
+}
+
+select.input option {
+  color: black;
+}
+
+/* Button */
+.btn {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn-success {
+  background: linear-gradient(135deg, #10b981, #22c55e);
+  color: white;
+}
+
+.btn-success:hover {
+  transform: scale(1.05);
+  opacity: 0.9;
+}
+
+/* Error text */
+.error {
+  color: #f87171;
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+/* Animation */
+.fade-in {
+  animation: fadeIn 0.4s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

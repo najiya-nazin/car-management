@@ -1,0 +1,52 @@
+<div class="login-container">
+  <div class="login-box fade-in">
+    <h2> DriveInsight</h2>
+    <h3>Sign in to your account</h3>
+    <p class="subtitle">
+       Access your vehicle analytics and management dashboard
+    </p>
+
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+
+      <!-- Email -->
+      <div class="form-group">
+        <input
+          type="email"
+          placeholder="Email"
+          formControlName="email"
+          class="input"
+        >
+        <small class="error"
+          *ngIf="loginForm.get('email')?.invalid && loginForm.get('email')?.touched">
+          Valid email required
+        </small>
+      </div>
+
+      <!-- Password -->
+      <div class="form-group">
+        <input
+          type="password"
+          placeholder="Password"
+          formControlName="password"
+          class="input"
+        >
+        <small class="error"
+          *ngIf="loginForm.get('password')?.invalid && loginForm.get('password')?.touched">
+          Min 6 characters required
+        </small>
+      </div>
+
+      <!-- Button -->
+      <button
+        type="submit"
+        class="btn btn-primary full-width"
+        [disabled]="loading">
+        {{ loading ? 'Logging in...' : 'Sign In' }}
+      </button>
+
+      <!-- Error -->
+      <p class="server-error" *ngIf="error">{{ error }}</p>
+
+    </form>
+  </div>
+</div>

@@ -1,0 +1,60 @@
+<div class="form-container">
+  <div class="form-card fade-in">
+
+    <h2>{{ isEditMode ? 'Edit User ' : 'Add User ' }}</h2>
+
+    <form [formGroup]="userForm" (ngSubmit)="onSubmit()">
+
+      <!-- Name -->
+      <div class="form-group">
+        <input
+          type="text"
+          formControlName="name"
+          placeholder="Enter name"
+          class="input"
+        />
+        <small class="error"
+          *ngIf="userForm.get('name')?.invalid && userForm.get('name')?.touched">
+          Name is required
+        </small>
+      </div>
+
+      <!-- Email -->
+      <div class="form-group">
+        <input
+          type="email"
+          formControlName="email"
+          placeholder="Enter email"
+          class="input"
+        />
+        <small class="error"
+          *ngIf="userForm.get('email')?.invalid && userForm.get('email')?.touched">
+          Valid email required
+        </small>
+      </div>
+
+      <!-- Role -->
+      <div class="form-group">
+        <select formControlName="role" class="input">
+          <option value="">Select Role</option>
+          <option value="Admin">Admin</option>
+          <option value="User">User</option>
+        </select>
+        <small class="error"
+          *ngIf="userForm.get('role')?.invalid && userForm.get('role')?.touched">
+          Role is required
+        </small>
+      </div>
+
+      <!-- Button -->
+      <button
+        type="submit"
+        class="btn btn-success"
+        [disabled]="userForm.invalid">
+        {{ isEditMode ? 'Update User' : 'Save User' }}
+      </button>
+
+    </form>
+
+  </div>
+</div>
